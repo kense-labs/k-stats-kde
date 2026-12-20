@@ -1,6 +1,6 @@
 package {
     name = "stats_kde"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1654 K 核密度估计 (科学计算与智能 / 概率与统计)"

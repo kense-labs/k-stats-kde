@@ -2,7 +2,7 @@ namespace stats_kde;
 
 import std;
 import math;
-import .internal.core;
+import .internal.stats_kde_core;
 
 struct KdeResult {
     ok:      bool = false,
@@ -23,7 +23,7 @@ fn estimate_density(xs: const f64[:], bandwidth: f64, query: f64) -> KdeResult {
     }
     var sum = 0.0;
     for i in 0..n {
-        sum += core::gaussian_kernel((query - xs[i]) / bandwidth);
+        sum += stats_kde_core::gaussian_kernel((query - xs[i]) / bandwidth);
     }
     let dens = sum / ((n * 1.0) * bandwidth);
     return KdeResult { ok: true, rc: 0, samples: n, density: dens };
