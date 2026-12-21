@@ -11,12 +11,12 @@ struct KdeResult {
     density: f64  = 0.0,
 }
 
-fn kde_diagnostic(rc: i64) -> const u8[:] {
+inline fn kde_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "need non-empty samples and positive bandwidth";
 }
 
-fn estimate_density(xs: const f64[:], bandwidth: f64, query: f64) -> KdeResult {
+inline fn estimate_density(xs: const f64[:], bandwidth: f64, query: f64) -> KdeResult {
     let n = xs.len;
     if n < 1 || bandwidth <= 0.0 {
         return KdeResult { ok: false, rc: 1, .. };
